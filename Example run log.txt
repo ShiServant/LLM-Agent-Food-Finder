@@ -1,0 +1,102 @@
+PS C:\Users\lslsk\Desktop\Oxford\Jobs\LLM Project> (Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned) ; (& "c:\Users\lslsk\Desktop\Oxford\Jobs\LLM Project\.venv\Scripts\Activate.ps1")
+(.venv) PS C:\Users\lslsk\Desktop\Oxford\Jobs\LLM Project> python main.py --llm --no-cache
+
+============================================================
+  Your dining preferences
+============================================================
+Describe what you want (cuisine, budget, rating, atmosphere, etc.).
+Examples:
+  "Chinese food, under £25 per person, rating at least 4"
+  "Quiet Italian place, not too expensive"
+Type on one line and press Enter to continue.
+(For multi-line input, end with a blank line.)
+
+> Fast food near Chinatown London, no price limit, pricing less than 20
+  (Optional: add another line, or press Enter on empty line to submit)
+... (blank line to submit) 
+Submitting preferences...
+Calling LLM to parse preferences (timeout 30s)...
+
+--- Parsed preferences (from your description) ---
+  {'cuisines': ['Fast Food'], 'max_price_gbp': 20.0, 'max_time_minutes': 60.0, 'location_query': 'Chinatown, London', 'preference_weights': {'rating': 0.1, 'price': 0.1, 'distance': 0.1, 'cuisine': 0.6, 'popularity': 0.1, 'special': 0.5}}
+
+LLM agent enabled (API key loaded, model=gpt-4o-mini).
+============================================================
+  Food Exploration Agent - Virtual World Demo
+============================================================
+
+Map size:        80 x 80
+Data source:     OpenStreetMap
+Agent:           llm
+Start time:      Monday (evening)
+Time budget:     60 minutes (start → enter)
+Preferences:     {'cuisines': ['Fast Food'], 'max_price_gbp': 20.0, 'max_time_minutes': 60.0, 'preference_weights': {'rating': 0.1, 'price': 0.1, 'distance': 0.1, 'cuisine': 0.6, 'popularity': 0.1, 'special': 0.5}}
+Obs. radius:     100 m (~8.00 grid units)
+
+Loading restaurants from OpenStreetMap (Chinatown, London, radius 500 m) — may take 10–60 seconds...
+Origin:          Chinatown, City of Westminster, Greater London, England, United Kingdom
+  lat/lon:       (51.51162, -0.13050)
+Search radius:   500 m
+Loaded:          718 restaurant(s)
+Agent start:     (40.0, 40.0)
+Clock at start:  Monday 6:00 PM
+
+--- Agent starting exploration ---
+
+--- Agent reasoning ---
+  - Time budget: 60 minutes to find and enter a restaurant.
+  - Policy handles observe/search/move during carpet exploration; LLM is called when exploration defers, time is low, or for choose/enter.
+  -   Policy: batch-search up to 10 newly discovered venue(s).
+  - Step 1: observe — scan new sector entry before sweeping
+  -   Time: 3.0/60 min used · 57.0 min left
+  - Step 2: search — Searching for details on a potentially matching restaurant (osm_way_995869086) to check if it meets preferences.
+  -   Thinking: The restaurant '北京 Beijing Dumpling' is the only one available for search that might match the fast food preference. I need to confirm its details before deciding to move or choose.
+  -   Time: 3.0/60 min used · 57.0 min left
+  - Step 3: search — Searching for details on the restaurant '梁山好汉 Leong's Legend' to check if it matches preferences.
+  -   Time: 5.0/60 min used · 55.0 min left
+  - Step 4: search — Searching for more details on a potentially matching restaurant.
+  -   Thinking: Ling Ling's Crepes is a fast food restaurant that matches the user's preference. I will search for its details to confirm if it is suitable for entering.
+  -   Time: 7.0/60 min used · 53.0 min left
+  -   Policy: auto batch-searching 8 known venue(s) instead.
+  - Step 5: choose — Selecting Ling Ling's Crepes as it matches the Fast Food preference and is open.
+  -   Thinking: Ling Ling's Crepes is the only restaurant that matches the Fast Food preference and is open. I will choose it and then move towards it.
+  -   Time: 9.0/60 min used · 51.0 min left
+  - Step 6: move — navigate east toward 玲玲煎饼 Ling Ling's Crepes
+  -   Time: 10.5/60 min used · 49.5 min left
+  - Step 7: move — navigate east toward 玲玲煎饼 Ling Ling's Crepes
+  -   Time: 11.5/60 min used · 48.5 min left
+  - Step 8: move — navigate north toward 玲玲煎饼 Ling Ling's Crepes
+  -   Time: 12.5/60 min used · 47.5 min left
+  - Step 9: enter — arrived at chosen restaurant
+  -   Time: 13.0/60 min used · 47.0 min left
+  - Agent entered 玲玲煎饼 Ling Ling's Crepes
+  - Simulation complete — stopping.
+
+--- Mode: llm ---
+  Steps: 9 (policy 5, LLM 4, API calls 4)
+
+--- Action history ---
+  {'action': 'observe', 'discovered': 1, 'nearby_total': 78, 'venues_scanned': 20, 'observe_max_venues': 20, 'capped_by_limit': 58, 'filtered_by_cuisine': 19, 'filtered_by_popularity': 0, 'observe_minutes': 1.0, 'position': (40.0, 40.0), 'hint': None, 'time': 'Monday 6:01 PM', 'period': 'evening', 'elapsed_minutes': 1.0}
+  {'action': 'search', 'restaurant_ids': ['osm_way_995869077', 'osm_way_995869095', 'osm_way_995869096', 'osm_node_3841667252', 'osm_way_995869097', 'osm_way_995869085', 'osm_way_993439419', 'osm_node_13550924164', 'osm_node_2884869640', 'osm_node_13550924144'], 'count': 10, 'time': 'Monday 6:03 PM', 'period': 'evening', 'elapsed_minutes': 3.0}
+  {'action': 'search', 'restaurant_ids': ['osm_way_995869086'], 'count': 1, 'time': 'Monday 6:05 PM', 'period': 'evening', 'elapsed_minutes': 5.0, 'restaurant_id': 'osm_way_995869086'}
+  {'action': 'search', 'restaurant_ids': ['osm_node_13550924163'], 'count': 1, 'time': 'Monday 6:07 PM', 'period': 'evening', 'elapsed_minutes': 7.0, 'restaurant_id': 'osm_node_13550924163'}
+  {'action': 'search', 'restaurant_ids': ['osm_way_995869080', 'osm_node_13550924174', 'osm_way_995869079', 'osm_node_13550924176', 'osm_node_13550924177', 'osm_way_993318703', 'osm_node_13550924178', 'osm_way_993439424'], 'count': 8, 'time': 'Monday 6:09 PM', 'period': 'evening', 'elapsed_minutes': 9.0}
+  {'action': 'choose', 'restaurant_id': 'osm_way_995869077', 'name': "玲玲煎饼 Ling Ling's Crepes", 'time': 'Monday 6:09:30 PM', 'period': 'evening', 'elapsed_minutes': 9.5}
+  {'action': 'move', 'from': (40.0, 40.0), 'to': (41.0, 40.0), 'direction': 'east', 'grid_steps': 1, 'time': 'Monday 6:10:30 PM', 'period': 'evening', 'elapsed_minutes': 10.5}
+  {'action': 'move', 'from': (41.0, 40.0), 'to': (42.0, 40.0), 'direction': 'east', 'grid_steps': 1, 'time': 'Monday 6:11:30 PM', 'period': 'evening', 'elapsed_minutes': 11.5}
+  {'action': 'move', 'from': (42.0, 40.0), 'to': (42.0, 41.0), 'direction': 'north', 'grid_steps': 1, 'time': 'Monday 6:12:30 PM', 'period': 'evening', 'elapsed_minutes': 12.5}
+  {'action': 'enter', 'restaurant_id': 'osm_way_995869077', 'name': "玲玲煎饼 Ling Ling's Crepes", 'time': 'Monday 6:13 PM', 'period': 'evening', 'elapsed_minutes': 13.0}
+
+[OK] Final decision: 玲玲煎饼 Ling Ling's Crepes (Chinese)
+  Rating: 4.9  |  Avg spend: GBP 9/person
+  Popularity: 59
+  Location: (42.8, 41.0)
+  Final time: Monday 6:13 PM  |  Elapsed: 13.0 min
+
+[DONE] Agent entered a restaurant. Simulation ended.
+
+Map replay exported from this run:
+  HTML: C:\Users\lslsk\Desktop\Oxford\Jobs\LLM Project\output\food-map.html
+  JSON: C:\Users\lslsk\Desktop\Oxford\Jobs\LLM Project\output\last-run.json
+
+============================================================
